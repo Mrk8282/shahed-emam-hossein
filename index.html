@@ -1,0 +1,970 @@
+<!doctype html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#081224">
+
+  <title>مدرسه شاهد امام خمینی</title>
+
+  <style>
+
+    :root {
+
+      color-scheme: dark;
+
+      --night: #081224;
+
+      --panel: #101f36;
+
+      --text: #f0f7ff;
+
+      --muted: #b6c8dc;
+
+      --cyan: #83edff;
+
+      --line: #91caff30;
+
+      --radius: 22px;
+
+      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+    body {
+
+      margin: 0;
+
+      color: var(--text);
+
+      line-height: 1.8;
+
+      background: radial-gradient(ellipse at 18% 0%, #142849, transparent 53%), var(--night);
+
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; }
+
+    h1, h2, h3, p { margin: 0; }
+
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+
+    #particles {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+    }
+
+    .site { position: relative; }
+
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+    .top {
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 2;
+
+      background: #081224e8;
+
+      border-bottom: 1px solid var(--line);
+
+      backdrop-filter: blur(14px);
+
+    }
+
+    .nav {
+
+      min-height: 72px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: .75rem 1.4rem;
+
+      flex-wrap: wrap;
+
+      padding-block: .65rem;
+
+    }
+
+    .brand { display: inline-flex; gap: .7rem; align-items: center; font-weight: bold; }
+
+    .mark {
+
+      width: 38px;
+
+      height: 38px;
+
+      flex: 0 0 38px;
+
+      display: grid;
+
+      place-items: center;
+
+      color: var(--cyan);
+
+      border: 1px solid #83edff48;
+
+      background: #83edff12;
+
+      border-radius: 12px;
+
+    }
+
+    .book {
+
+      width: 22px;
+
+      height: 15px;
+
+      position: relative;
+      }
+
+    .book::before, .book::after {
+
+      content: "";
+
+      position: absolute;
+
+      inset-block: 0;
+
+      width: 11px;
+
+      border: 1.5px solid currentColor;
+
+    }
+
+    .book::before { left: 0; border-radius: 3px 4px 1px 3px; transform: skewY(10deg); }
+
+    .book::after { right: 0; border-radius: 4px 3px 3px 1px; transform: skewY(-10deg); }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: .2rem 1.35rem; font-size: .86rem; }
+
+    .nav-links a { color: var(--muted); padding-block: .35rem; }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hero {
+
+      display: grid;
+
+      grid-template-columns: 1.05fr 1fr;
+
+      align-items: center;
+
+      gap: clamp(1.7rem, 5vw, 4rem);
+
+      padding-block: clamp(2.8rem, 8vw, 6.5rem);
+
+    }
+
+    .slogan { color: var(--cyan); font-weight: bold; margin-bottom: .45rem; }
+
+    h1 { font-size: clamp(2.45rem, 5.2vw, 4.65rem); line-height: 1.25; letter-spacing: -.035em; }
+
+    h1 span { display: block; }
+
+    .manager { margin-top: 1.1rem; color: var(--muted); }
+
+    .manager strong { color: var(--text); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
+
+    .button {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-height: 44px;
+
+      padding: .55rem 1rem;
+
+      border-radius: 12px;
+
+      border: 1px solid transparent;
+
+      background: var(--cyan);
+
+      color: #081224;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+      transition: background .2s, color .2s;
+
+    }
+
+    .button:hover { background: #b5f6ff; }
+
+    .button.secondary { background: #111f36; color: var(--text); border-color: var(--line); }
+
+    .button.secondary:hover { color: var(--cyan); }
+
+    .art {
+
+      position: relative;
+
+      isolation: isolate;
+
+      aspect-ratio: 1.35;
+
+      overflow: hidden;
+
+      border: 1px solid #8cc4ff45;
+
+      border-radius: 30px;
+
+      background:
+
+        radial-gradient(ellipse at 49% 70%, #29b8ff65, transparent 58%),
+
+        linear-gradient(145deg, #152e59, #0b1730 60%);
+
+      box-shadow: 0 22px 65px #02081475;
+
+    }
+
+    .art::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background-image: linear-gradient(#9cccff12 1px, transparent 1px),
+
+                        linear-gradient(90deg, #9cccff12 1px, transparent 1px);
+
+      background-size: 30px 30px;
+
+      mask-image: radial-gradient(ellipse, #000 12%, transparent 76%);
+
+    }
+
+    .orbit {
+
+      position: absolute;
+
+      inset: 12% 11%;
+
+      border: 1px solid #83edff38;
+
+      border-radius: 50%;
+
+      transform: rotate(-24deg);
+
+    }
+
+    .orbit::after {
+
+      content: "";
+
+      position: absolute;
+
+      top: 8%;
+
+      left: 23%;
+
+      width: 8px;
+
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: var(--cyan);
+
+      box-shadow: 0 0 15px var(--cyan);
+
+    }
+
+    .orbit.second { inset: 20% 8%; transform: rotate(25deg); border-color: #b7aaff56; }
+
+    .orbit.second::after { left: 76%; background: #b7aaff; box-shadow: 0 0 15px #b7aaff; }
+
+    .ground {
+
+      position: absolute;
+
+      inset: auto 9% 12%;
+
+      height: 18%;
+
+      border-radius: 50%;
+
+      background: radial-gradient(ellipse, #81eaff63, transparent 72%);
+
+    }
+
+    .building {
+
+      position: absolute;
+
+      inset: 18% 15% 19%;
+
+      filter: drop-shadow(0 13px 15px #020c25a0);
+
+    }
+
+    .wings, .center, .roof, .flag, .door, .clock, .steps { position: absolute; }
+
+    .wings {
+
+      inset: 44% 0 4%;
+
+      border-radius: 5px 5px 2px 2px;
+
+      border-top: 5px solid #c8efff;
+
+      background: linear-gradient(#b3def4, #6096bd);
+
+    }
+
+    .wings::before, .wings::after {
+
+      content: "";
+
+      position: absolute;
+
+      top: 22%;
+
+      bottom: 20%;
+
+      width: 24%;
+
+      background: repeating-linear-gradient(90deg, #123f67 0 26%, #90b8d5 26% 36%);
+
+      border-block: 2px solid #d6f1ff;
+
+    }
+
+    .wings::before { left: 4%; }
+
+    .wings::after { right: 4%; }
+
+    .center {
+
+      inset: 25% 30% 3%;
+      border-inline: 3px solid #d1f6ff;
+
+      background: linear-gradient(145deg, #d6f6ff, #78b9df 64%);
+
+    }
+
+    .roof {
+
+      inset: 10% 26% auto;
+
+      height: 22%;
+
+      background: linear-gradient(165deg, #8eefff, #4873aa);
+
+      clip-path: polygon(50% 0, 100% 87%, 100% 100%, 0 100%, 0 87%);
+
+    }
+
+    .flag { inset: 0 auto auto 50%; width: 2px; height: 15%; background: #b6f6ff; }
+
+    .flag::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: clamp(12px, 3vw, 26px);
+
+      height: 55%;
+
+      background: #84f0ff;
+
+      clip-path: polygon(0 0, 100% 0, 80% 50%, 100% 100%, 0 100%);
+
+    }
+
+    .clock {
+
+      inset: 18% 50% auto auto;
+
+      transform: translateX(50%);
+
+      width: 23%;
+
+      aspect-ratio: 1;
+
+      border: 2px solid #e8fbff;
+
+      border-radius: 50%;
+
+      background: #26527b;
+
+    }
+
+    .clock::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 24%;
+
+      height: 28%;
+
+      left: 47%;
+
+      bottom: 48%;
+
+      border-left: 1px solid #fff;
+
+      border-bottom: 1px solid #fff;
+
+    }
+
+    .door {
+
+      inset: 50% 28% 0;
+
+      border-radius: 30px 30px 0 0;
+
+      border: 2px solid #bfe9fa;
+
+      border-bottom: 0;
+
+      background: linear-gradient(90deg, #163456 48%, #9ac5de 48% 52%, #204a72 52%);
+
+    }
+
+    .steps { inset: auto 24% 0; height: 5%; border-radius: 4px; background: #dcf4ff; }
+
+    .section { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+
+    .section h2 { font-size: clamp(1.4rem, 3vw, 2.05rem); margin-bottom: 1rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+
+    .card, .contact {
+
+      min-width: 0;
+
+      border: 1px solid var(--line);
+
+      border-radius: var(--radius);
+
+      background: linear-gradient(155deg, #17283feb, #0e1b30f5);
+
+    }
+
+    .card { padding: clamp(.85rem, 2vw, 1.25rem); transition: border-color .2s; }
+
+    .card:hover { border-color: #83edff75; }
+
+    .grade {
+
+      display: inline-grid;
+
+      place-items: center;
+
+      width: 36px;
+
+      height: 36px;
+
+      margin-bottom: .65rem;
+
+      border-radius: 11px;
+
+      color: var(--accent);
+
+      background: #b6d6ff15;
+
+      font-weight: bold;
+      .cards { grid-template-columns: 1fr; }
+
+.staff .card { grid-column: 1 / -1; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+}
+
+</style>
+
+</head>
+
+<body id="top">
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<div class="site">
+
+<header class="top">
+
+<div class="wrap nav">
+
+<a class="brand" href="#top">
+
+<span class="mark" aria-hidden="true"><span class="book"></span></span>
+
+مدرسه شاهد امام خمینی
+
+</a>
+
+<nav class="nav-links" aria-label="منوی اصلی">
+
+<a href="#teachers">معلم‌ها</a>
+
+<a href="#staff">کادر اجرایی</a>
+
+<a href="#contact">تماس با ما</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+
+        <div>
+
+          <p class="slogan">ما برای پیشرفت دانش</p>
+
+          <h1 id="hero-title" tabindex="-1">مدرسه شاهد <span>امام خمینی</span></h1>
+
+          <p class="manager">به مدیریت <strong>سید بختیار کاظمی</strong></p>
+
+          <div class="actions">
+
+            <a class="button" href="#teachers">آشنایی با معلم‌ها</a>
+<a class="button" href="./panel.html">پنل آموزشی</a>
+            <a class="button secondary" href="#contact">تماس با مدرسه</a>
+
+          </div>
+
+        </div>
+
+        <div class="art" role="img" aria-label="تصویر گرافیکی ساختمان مدرسه با مدارهای نورانی">
+
+          <div class="orbit"></div>
+
+          <div class="orbit second"></div>
+
+          <div class="ground"></div>
+
+          <div class="building">
+
+            <div class="wings"></div>
+
+            <div class="center">
+
+              <div class="clock"></div>
+
+              <div class="door"></div>
+
+            </div>
+
+            <div class="roof"></div>
+
+            <div class="flag"></div>
+
+            <div class="steps"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="section" id="teachers" aria-labelledby="teachers-title">
+
+        <h2 id="teachers-title">معلم‌های مدرسه</h2>
+
+        <div class="cards">
+
+          <article class="card">
+
+            <span class="grade" aria-hidden="true">۱</span>
+
+            <h3>پایه اول</h3>
+
+            <ul><li>خانم جاورسینه</li><li>خانم رستمی</li></ul>
+
+          </article>
+
+          <article class="card">
+
+            <span class="grade" aria-hidden="true">۲</span>
+
+            <h3>پایه دوم</h3>
+
+            <ul><li>خانم فاضلی</li><li>خانم سرمستی</li></ul>
+
+          </article>
+
+          <article class="card">
+
+            <span class="grade" aria-hidden="true">۳</span>
+
+            <h3>پایه سوم</h3>
+
+            <ul><li>خانم حاتمی</li><li>خانم صالح منش</li></ul>
+
+          </article>
+
+          <article class="card">
+
+            <span class="grade" aria-hidden="true">۴</span>
+
+            <h3>پایه چهارم</h3>
+
+            <ul><li>خانم احمدی</li><li>خانم سهم الدین</li></ul>
+
+          </article>
+
+          <article class="card">
+
+            <span class="grade" aria-hidden="true">۵</span>
+
+            <h3>پایه پنجم</h3>
+
+            <ul><li>آقای مومیوند</li><li>آقای خاکی</li></ul>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="section" id="staff" aria-labelledby="staff-title">
+
+        <h2 id="staff-title">کادر اجرایی مدرسه</h2>
+
+        <div class="staff">
+
+          <article class="card lead">
+
+            <p class="role">مدیر مدرسه</p><h3>سید بختیار کاظمی</h3>
+
+          </article>
+
+          <article class="card">
+
+            <p class="role">معاون اجرایی</p><h3>آقای کلانتری</h3>
+
+          </article>
+
+          <article class="card">
+
+            <p class="role">معاون آموزشی</p><h3>آقای خزایی</h3>
+
+          </article>
+
+          <article class="card">
+
+            <p class="role">معاون آموزشی</p><h3>آقای علیدادی</h3>
+
+          </article>
+
+          <article class="card">
+
+            <p class="role">معاون پرورشی</p><h3>آقای سبزی</h3>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+
+        <h2 id="contact-title">تماس با ما</h2>
+
+        <div class="contact">
+
+          <div>
+
+            <h3>تلفن مدرسه</h3>
+
+            <a class="phone" href="tel:09848332917" dir="ltr">09848332917</a>
+
+          </div>
+
+          <div>
+
+            <h3>نشانی مدرسه</h3>
+
+            <address>میدان امام رضا به سمت چهارراه انقلاب، مدرسه شاهد امام حسین (ع)</address>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+
+      <div class="wrap">
+
+        <span>مدرسه شاهد امام خمینی</span>
+
+        <a href="#top">بازگشت به بالای صفحه ↑</a>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+  <dialog id="welcome" aria-labelledby="welcome-title">
+
+    <span class="intro-symbol" aria-hidden="true"><i></i></span>
+
+    <h2 id="welcome-title">به مدرسه شاهد امام خمینی خوش آمدید</h2>
+
+    <p>ما برای پیشرفت دانش</p>
+
+    <div class="progress"
+    aria-hidden="true"></div>
+
+<form method="dialog">
+
+<button class="button" autofocus>ورود به سایت</button>
+
+</form>
+
+</dialog>
+<script>
+
+    const welcome = document.querySelector('#welcome');
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let seen = false;
+
+    try { seen = sessionStorage.getItem('school-welcome') === 'seen'; } catch {}
+
+    if (!seen && !location.hash && !motion.matches && typeof welcome.showModal === 'function') {
+
+      welcome.showModal();
+
+      const timer = setTimeout(() => welcome.close(), 10000);
+
+      welcome.addEventListener('close', () => {
+
+        clearTimeout(timer);
+
+        try { sessionStorage.setItem('school-welcome', 'seen'); } catch {}
+
+        document.querySelector('#hero-title').focus({ preventScroll: true });
+
+      }, { once: true });
+
+    }
+
+    const canvas = document.querySelector('#particles');
+
+    const ctx = canvas.getContext('2d');
+
+    if (ctx) {
+
+      let width, height, points, frame;
+
+      const pointer = { x: Infinity, y: Infinity };
+
+      function resetPointer() {
+
+        pointer.x = pointer.y = Infinity;
+
+      }
+
+      function resize() {
+
+        width = canvas.clientWidth;
+
+        height = canvas.clientHeight;
+
+        const scale = Math.min(devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * scale);
+
+        canvas.height = Math.round(height * scale);
+
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const count = Math.max(25, Math.min(72, Math.round(width * height / 14500)));
+
+        points = Array.from({ length: count }, () => {
+
+          const x = Math.random() * width;
+
+          const y = Math.random() * height;
+
+          return { x, y, startX: x, startY: y, vx: 0, vy: 0, phase: Math.random() * 6.28 };
+
+        });
+
+      }
+
+      function draw(time) {
+
+        ctx.clearRect(0, 0, width, height);
+
+        const range = width < 600 ? 112 : 148;
+
+        points.forEach((point, index) => {
+
+          if (!motion.matches) {
+
+            const dx = point.x - pointer.x;
+
+            const dy = point.y - pointer.y;
+
+            const distance = Math.hypot(dx, dy);
+
+            const force = distance > 0 && distance < 125 ? (125 - distance) * 0.016 / distance : 0;
+
+            const targetX = point.startX + Math.sin(time / 1600 + point.phase) * 17;
+
+            const targetY = point.startY + Math.cos(time / 1900 + point.phase) * 17;
+
+            point.vx = (point.vx + (targetX - point.x) * 0.014 + (force ? dx * force : 0)) * 0.87;
+
+            point.vy = (point.vy + (targetY - point.y) * 0.014 + (force ? dy * force : 0)) * 0.87;
+
+            point.x += point.vx;
+
+            point.y += point.vy;
+
+          }
+
+          for (let otherIndex = index + 1; otherIndex < points.length; otherIndex++) {
+
+            const other = points[otherIndex];
+
+            const distance = Math.hypot(point.x - other.x, point.y - other.y);
+
+            if (distance >= range) continue;
+
+            const opacity = (1 - distance / range) * 0.42;
+
+            ctx.strokeStyle = 'rgba(86,220,255,' + opacity + ')';
+
+            ctx.lineWidth = 0.9;
+
+            ctx.beginPath();
+
+            ctx.moveTo(point.x, point.y);
+
+            ctx.lineTo(other.x, other.y);
+
+            ctx.stroke();
+
+          }
+
+          if (index % 5 === 0) {
+
+            ctx.strokeStyle = 'rgba(121,232,255,.44)';
+
+            for (const angle of [-0.8, 0.8]) {
+
+              ctx.beginPath();
+
+              ctx.ellipse(point.x, point.y, 6, 2.4, angle, 0, Math.PI * 2);
+
+              ctx.stroke();
+
+            }
+
+          }
+
+          ctx.fillStyle = index % 4 === 0 ? '#a8a6ff' : '#67e2ff';
+
+          ctx.beginPath();
+
+          ctx.arc(point.x, point.y, index % 5 === 0 ? 1.9 : 1.25, 0, Math.PI * 2);
+
+          ctx.fill();
+
+        });
+
+      }
+
+      function animate(time) {
+
+        draw(time);
+
+        frame = requestAnimationFrame(animate);
+
+      }
+
+      function refresh() {
+
+        cancelAnimationFrame(frame);
+
+        resize();
+
+        draw(0);
+
+        if (!motion.matches) frame = requestAnimationFrame(animate);
+
+      }
+
+      addEventListener('pointermove', (event) => {
+
+        if (event.pointerType === 'touch') return;
+
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+
+});
+
+document.documentElement.addEventListener('pointerleave', resetPointer);
+
+addEventListener('blur', resetPointer);
+
+addEventListener('resize', refresh);
+
+motion.addEventListener?.('change', refresh);
+
+refresh();
+
+}
+
+</script>
+
+</body>
+
+</html>

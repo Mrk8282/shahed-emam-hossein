@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081224">
+  <title>پنل آموزشی | مدرسه شاهد امام خمینی</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color-scheme: dark;
+      color: #f0f7ff;
+      background: radial-gradient(ellipse at 18% 0%, #192f52, transparent 55%), #081224;
+      font: 1rem/1.85 Tahoma, Arial, sans-serif;
+    }
+
+    header { border-bottom: 1px solid #34465d; }
+    nav, main { width: min(840px, 92%); margin: auto; }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    main { padding: 2rem 0; }
+    a { color: #83edff; }
+    h1 { margin: 0; }
+    p, small { color: #c4d5e7; }
+
+    section {
+      padding: clamp(1rem, 4vw, 2rem);
+      background: #101f36;
+      border: 1px solid #34465d;
+      border-radius: 22px;
+    }
+
+    button, textarea { font: inherit; border-radius: 12px; }
+
+    button {
+      padding: .55rem 1rem;
+      background: #83edff;
+      color: #081224;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .55; cursor: wait; }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 5rem;
+      margin: .4rem 0 .8rem;
+      padding: .7rem;
+      resize: vertical;
+      background: #081529;
+      color: white;
+      border: 1px solid #637891;
+    }
+
+    :focus-visible { outline: 2px solid #83edff; outline-offset: 3px; }
+    #messages { max-height: 48vh; overflow-y: auto; }
+
+    article {
+      margin: 0 0 .8rem;
+      padding: .6rem 1rem;
+      background: #142941;
+      border-inline-start: 3px solid #83edff;
+      border-radius: 10px;
+    }
+
+    article.assistant { background: #202940; border-color: #bfb0ff; }
+    article div, pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    small { display: block; margin-top: 1rem; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <strong>مدرسه شاهد امام خمینی</strong>
+      <a href="./index.html">بازگشت به صفحه اصلی</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>پنل آموزشی</h1>
+    <p>کدام بخش درس را می‌خواهی با هم تمرین کنیم؟</p>
+
+    <section aria-label="گفت‌وگو با دستیار آموزشی">
+      <div id="setup">
+        <p>
+          دستیار Qwen روی دستگاه خودت اجرا می‌شود.
+          دانلود اولیه حدود ۲ گیگابایت اینترنت مصرف می‌کند.
+        </p>
+        <button id="start" type="button">بارگذاری دستیار</button>
+      </div>
+
+      <p id="notice" role="status"></p>
+
+      <details id="details" hidden>
+        <summary>جزئیات خطا</summary>
+        <pre id="reason" dir="auto"></pre>
+      </details>
+
+      <div id="messages" aria-label="پیام‌های گفت‌وگو" tabindex="0"></div>
+
+      <form id="chat" hidden>
+        <label for="question">پرسش تو</label>
+        <textarea
+          id="question"
+          maxlength="600"
+          required
+          placeholder="چرا برگ بعضی درخت‌ها در پاییز زرد می‌شود؟"
+        ></textarea>
+        <button id="send" type="submit">ارسال پرسش</button>
+      </form>
+
+      <small>
+        دستیار ممکن است اشتباه کند. پاسخ‌های مهم را با کتاب درسی یا معلم بررسی کن.
+      </small>
+    </section>
+  </main>
+
+  <script type="module">
+    const get = id => document.getElementById(id);
+    const turns = [];
+    const instruction = {
+      role: 'system',
+      content: 'تو دستیار آموزشی مدرسه شاهد امام خمینی هستی. به پرسش دانش‌آموز به فارسی ساده و کوتاه پاسخ بده. اگر جواب را نمی‌دانی بگو. اطلاعات شخصی نپرس و روش انجام کار خطرناک را توضیح نده.'
+    };
+
+    let tutor;
+
+    function showError(message, error) {
+      if (location.protocol === 'file:') {
+        message += ' فایل را با Live Server باز کن.';
+      }
+
+      get('notice').textContent = message;
+      get('reason').textContent = String(error.message || error);
+      get('details').hidden = false;
+    }
+
+    get('start').onclick = async () => {
+      const startButton = get('start');
+      startButton.disabled = true;
+      get('details').hidden = true;
+      get('notice').textContent = 'در حال آماده‌سازی دستیار…';
+
+      let hint = 'کتابخانه دستیار دریافت نشد. اتصال به cdn.jsdelivr.net را بررسی کن.';
+
+      try {
+        const base = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/';
+        const { Wllama } = await import(base + 'index.js');
+        tutor = new Wllama({ default: base + 'wasm/wllama.wasm' });
+
+        hint = 'مدل آماده نشد. دسترسی به huggingface.co، فضای دیسک و حافظه دستگاه را بررسی کن.';
+        get('notice').textContent = 'در حال دریافت فایل مدل…';
+        let lastPercent = -1;
+
+        await tutor.loadModelFromHF(
+          {
+            repo: 'bartowski/Qwen2.5-3B-Instruct-GGUF',
+            file: 'Qwen2.5-3B-Instruct-Q4_K_M.gguf'
+          },
+          {
+            n_threads: 1,
+            n_ctx: 4096,
+            progressCallback({ loaded, total }) {
+              if (!total) return;
+
+              const percent = Math.min(100, Math.round(loaded * 100 / total));
+              if (percent === lastPercent) return;
+              lastPercent = percent;
+
+              get('notice').textContent = percent === 100
+                ? 'مدل دریافت شد. در حال راه‌اندازی…'
+                : 'دریافت مدل… ' + percent.toLocaleString('fa-IR') + '٪';
+            }
+          }
+        );
+
+        get('setup').hidden = true;
+        get('chat').hidden = false;
+        get('notice').textContent = 'دستیار آماده است.';
+        get('question').focus();
+      } catch (error) {
+        showError(hint, error);
+
+        if (tutor) {
+          await tutor.exit().catch(() => {});
+        }
+
+        tutor = null;
+        startButton.textContent = 'بارگذاری دوباره';
+      } finally {
+        startButton.disabled = false;
+      }
+    };
+
+    function addMessage(role, text) {
+      const row = document.createElement('article');
+      row.className = role;
+
+      const label = document.createElement('strong');
+      label.textContent = role === 'user' ? 'تو' : 'دستیار آموزشی';
+
+      const body = document.createElement('div');
+      body.textContent = text;
+
+      row.append(label, body);
+      get('messages').append(row);
+      return body;
+    }
+
+    get('chat').onsubmit = async event => {
+      event.preventDefault();
+
+      const input = get('question');
+      const sendButton = get('send');
+      const content = input.value.trim();
+
+      if (!content || !tutor || sendButton.disabled) return;
+
+      input.disabled = true;
+      sendButton.disabled = true;
+      get('details').hidden = true;
+      get('notice').textContent = 'دستیار در حال پاسخ دادن است…';
+
+      const userMessage = { role: 'user', content };
+      const questionBox = addMessage('user', content);
+      const answerBox = addMessage('assistant', '');
+
+      try {
+        const stream = await tutor.createChatCompletion({
+          messages: [instruction, ...turns, userMessage],
+          stream: true,
+          max_tokens: 192,
+          temperature: 0
+        });
+
+        for await (const part of stream) {
+          const text = part.choices[0]?.delta?.content;
+          if (text) answerBox.append(text);
+
+          const messages = get('messages');
+          messages.scrollTop = messages.scrollHeight;
+        }
+
+        const reply = answerBox.textContent.trim();
+        if (!reply) throw new Error('پاسخ خالی دریافت شد.');
+
+        turns.push(userMessage, { role: 'assistant', content: reply });
+        if (turns.length > 4) turns.splice(0, 2);
+
+        input.value = '';
+        get('notice').textContent = 'پاسخ آماده است.';
+      } catch (error) {
+        questionBox.parentElement.remove();
+        answerBox.parentElement.remove();
+        showError('پاسخ کامل نشد. می‌توانی پرسش را کوتاه‌تر کنی و دوباره بفرستی.', error);
+      } finally {
+        input.disabled = false;
+        sendButton.disabled = false;
+        input.focus();
+      }
+    };
+  </script>
+</body>
+</html>
